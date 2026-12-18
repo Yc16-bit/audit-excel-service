@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel 数据预检｜可审计数据整理服务</title>
+<style>
+:root{color-scheme:dark;--bg:#090c12;--panel:#111722;--panel2:#161e2b;--text:#eef3fb;--muted:#98a6b8;--line:#293446;--accent:#8eb8ff;--good:#72d6ad;--warn:#ffcf7a;--bad:#ff9b9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% -10%,#1a3157 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1100px;margin:auto;padding:28px 20px 60px}header{padding:26px 0 34px}.eyebrow{color:var(--accent);font-size:13px;letter-spacing:.16em}h1{font-size:clamp(28px,5vw,46px);line-height:1.18;margin:12px 0}h2{font-size:20px;margin:0 0 16px}p{margin:8px 0}.muted{color:var(--muted)}.privacy{display:inline-flex;gap:8px;align-items:center;margin-top:18px;padding:8px 12px;border:1px solid #315443;border-radius:999px;color:var(--good);background:#10221d}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.card{background:linear-gradient(145deg,rgba(24,33,48,.96),rgba(14,20,30,.96));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 50px #0003}.drop{border:1.5px dashed #49627f;border-radius:15px;padding:30px 18px;text-align:center;background:#0c121c;transition:.2s}.drop.over{border-color:var(--accent);background:#142239}.drop strong{display:block;font-size:18px}.filebtn,.primary,.ghost{border:0;border-radius:11px;padding:10px 16px;margin-top:12px}.filebtn,.primary{background:var(--accent);color:#0b182b;font-weight:700}.ghost{background:#202b3c;color:var(--text);border:1px solid #35445a}input[type=file]{display:none}.controls{display:grid;gap:14px;margin-top:18px}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}select{width:100%;padding:10px;border:1px solid #3a495f;border-radius:10px;background:#0d1420;color:var(--text)}select[multiple]{min-height:112px}.hint{font-size:13px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}.stat b{display:block;font-size:27px}.stat span{color:var(--muted);font-size:13px}.hidden{display:none!important}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:13px;max-height:390px}table{border-collapse:collapse;width:100%;min-width:620px}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{position:sticky;top:0;background:#1a2434}td{color:#d5deea}.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:#392d1e;color:var(--warn)}.tag.bad{background:#392226;color:var(--bad)}.ok{padding:18px;border:1px solid #315443;border-radius:13px;color:var(--good);background:#10221d}.cta{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}.cta a{color:#0b182b;text-decoration:none}.scope{display:grid;gap:10px}.scope div{padding:12px 14px;background:#0d1420;border-radius:12px;border:1px solid #263246}.foot{margin-top:22px;color:var(--muted);font-size:13px}.error{color:var(--bad);white-space:pre-wrap}@media(max-width:760px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.wrap{padding:16px 14px 40px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<div class="eyebrow">AUDITABLE EXCEL SERVICE</div>
+<h1>先看看这份 Excel<br>到底有多少数据问题</h1>
+<p class="muted">本地预检必填缺失、完全重复和业务键重复。先看问题，再决定是否沟通固定范围交付。</p>
+<div class="privacy">● 文件只在当前浏览器内处理，不上传、不保存</div>
+</header>
+<section class="grid">
+<div class="card">
+<h2>1. 选择文件</h2>
+<div class="drop" id="drop">
+<strong>拖入一个 .xlsx 文件</strong>
+<span class="muted">只读取第一个工作表，首行须为唯一非空表头；最大 10 MB</span><br>
+<label class="filebtn" for="file">选择 Excel 文件</label>
+<input id="file" type="file" accept=".xlsx">
+</div>
+<div class="controls">
+<button class="ghost" id="demo" type="button">没有现成文件？载入模拟演示</button>
+<div class="field"><label for="required">2. 必填列（按住 Ctrl / Command 可多选）</label><select id="required" multiple disabled></select></div>
+<div class="field"><label for="key">3. 业务键列（例如订单号＋料号中的一列；可不选）</label><select id="key" disabled><option value="">不检查业务键重复</option></select></div>
+<button class="primary" id="run" type="button" disabled>开始本地预检</button>
+<div class="hint">预检不会修改原文件。复杂跨表规则、日期映射和最终验收，需要另行确认。</div>
+<div class="error" id="error" role="alert"></div>
+</div>
+</div>
+<aside class="card">
+<h2>匹配后再谈交付</h2>
+<div class="scope">
+<div><b>固定验证价</b><br><span class="muted">199元 / 批次；这是首单验证实验价</span></div>
+<div><b>范围</b><br><span class="muted">1个 .xlsx、1个工作表、确认规则、1轮异常澄清</span></div>
+<div><b>交付</b><br><span class="muted">清洗结果、异常清单、逐字段变更日志、规则字典、汇总报告</span></div>
+<div><b>边界</b><br><span class="muted">不猜缺失值，不静默删除重复，不接收真实客户保密资料</span></div>
+</div>
+<div class="cta"><a class="primary" href="https://github.com/Yc16-bit/audit-excel-service/issues/new?template=01-interview.yml" target="_blank" rel="noopener">提交需求访谈</a><a href="https://github.com/Yc16-bit/audit-excel-service" target="_blank" rel="noopener" style="color:var(--accent)">查看服务说明</a></div>
+</aside>
+</section>
+<section class="card hidden" id="results" style="margin-top:18px">
+<h2>预检结果</h2>
+<p class="muted" id="dataset"></p>
+<div class="stats">
+<div class="stat"><b id="rows">0</b><span>数据行</span></div>
+<div class="stat"><b id="missing">0</b><span>必填缺失</span></div>
+<div class="stat"><b id="duplicates">0</b><span>完全重复</span></div>
+<div class="stat"><b id="keys">0</b><span>业务键重复</span></div>
+</div>
+<div id="summary"></div>
+<div class="tablewrap hidden" id="tablewrap"><table><thead><tr><th>Excel行号</th><th>类型</th><th>字段</th><th>说明</th></tr></thead><tbody id="issues"></tbody></table></div>
+<p class="hint">最多显示100条异常。相同数据行可能同时命中多类规则，因此分类数量不能简单相加为“唯一问题行数”。</p>
+</section>
+<p class="foot">这是免费的规则预检，不构成付费验收或商业承诺。请勿在此页面处理真实客户、员工、供应商或其他保密数据；建议仅使用合法脱敏样表或模拟数据。</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);let headers=[],rows=[],sourceName='',xlsxReady=null;
+const norm=v=>v===null||v===undefined?'':String(v).trim();
+function ensureXLSX(){if(window.XLSX)return Promise.resolve();if(xlsxReady)return xlsxReady;xlsxReady=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://fastly.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=resolve;s.onerror=()=>reject(new Error('解析组件加载失败，请检查网络后重试。'));document.head.appendChild(s)});return xlsxReady}
+function setData(h,r,name){headers=h.map(norm);rows=r;sourceName=name;$('error').textContent='';if(!headers.length||headers.some(x=>!x)){fail('首行必须全部为非空表头。');return}if(new Set(headers).size!==headers.length){fail('表头存在重复或空白，请先整理为唯一非空文本表头。');return}for(const id of ['required','key']){const s=$(id);s.innerHTML=id==='key'?'<option value="">不检查业务键重复</option>':'';headers.forEach(h=>{const o=document.createElement('option');o.value=h;o.textContent=h;s.appendChild(o)});s.disabled=false}$('run').disabled=false;$('results').classList.add('hidden')}
+function fail(msg){$('error').textContent=msg;$('run').disabled=true;headers=[];rows=[]}
+async function readFile(file){if(!file)return;if(!/\.xlsx$/i.test(file.name)){fail('仅支持 .xlsx 文件。');return}if(file.size>10*1024*1024){fail('文件超过10 MB，请使用更小的合法脱敏样表。');return}try{$('error').textContent='正在本地加载解析组件并读取文件…';await ensureXLSX();const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});const ws=wb.Sheets[wb.SheetNames[0]];if(!ws){fail('工作簿没有可读取的工作表。');return}const a=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});setData(a[0]||[],a.slice(1).filter(r=>r.some(v=>norm(v)!=='')),file.name)}catch(e){fail('读取失败：'+e.message)}}
+$('file').addEventListener('change',e=>readFile(e.target.files[0]));
+const drop=$('drop');['dragenter','dragover'].forEach(x=>drop.addEventListener(x,e=>{e.preventDefault();drop.classList.add('over')}));['dragleave','drop'].forEach(x=>drop.addEventListener(x,e=>{e.preventDefault();drop.classList.remove('over')}));drop.addEventListener('drop',e=>readFile(e.dataTransfer.files[0]));
+$('demo').onclick=()=>setData(['订单号','料号','客户简称','数量','交付日期'],[['A001','M-01','示例客户甲','10','2026-12-18'],['A001','M-01','示例客户甲','10','2026-12-18'],['A002','','示例客户乙','5','2026-12-19'],['A002','M-03','示例客户乙','6','2026-12-20'],['A003','M-04','','2','2026-12-21']],'内置模拟演示数据');
+$('run').onclick=()=>{const required=[...$('required').selectedOptions].map(o=>o.value),key=$('key').value,issues=[];const seenRows=new Map(),seenKeys=new Map();rows.forEach((r,i)=>{const excelRow=i+2,obj={};headers.forEach((h,j)=>obj[h]=norm(r[j]));required.forEach(h=>{if(!obj[h])issues.push({row:excelRow,type:'必填缺失',field:h,text:'该必填字段为空；预检不会猜测补值。'})});const signature=JSON.stringify(headers.map(h=>obj[h]));if(seenRows.has(signature))issues.push({row:excelRow,type:'完全重复',field:'整行',text:'与第 '+seenRows.get(signature)+' 行的已选表头值完全一致。'});else seenRows.set(signature,excelRow);if(key){const k=obj[key];if(k){if(seenKeys.has(k))issues.push({row:excelRow,type:'业务键重复',field:key,text:'值“'+k+'”也出现在第 '+seenKeys.get(k)+' 行。'});else seenKeys.set(k,excelRow)}}});render(issues)};
+function render(issues){const counts={'必填缺失':0,'完全重复':0,'业务键重复':0};issues.forEach(x=>counts[x.type]++);$('rows').textContent=rows.length;$('missing').textContent=counts['必填缺失'];$('duplicates').textContent=counts['完全重复'];$('keys').textContent=counts['业务键重复'];$('dataset').textContent=sourceName+'｜'+headers.length+'列｜结果仅在当前页面显示';$('results').classList.remove('hidden');$('issues').innerHTML='';issues.slice(0,100).forEach(x=>{const tr=document.createElement('tr');[String(x.row),x.type,x.field,x.text].forEach((v,i)=>{const td=document.createElement('td');if(i===1){const s=document.createElement('span');s.className='tag '+(x.type==='必填缺失'?'bad':'');s.textContent=v;td.appendChild(s)}else td.textContent=v;tr.appendChild(td)});$('issues').appendChild(tr)});$('tablewrap').classList.toggle('hidden',!issues.length);$('summary').innerHTML=issues.length?'<p class="muted">发现 '+issues.length+' 条规则命中。预检只提示问题，不自动改值或删除。</p>':'<div class="ok">当前所选规则未发现异常。这不代表其他业务规则或跨字段关系也已验证。</div>';$('results').scrollIntoView({behavior:'smooth',block:'start'})}
+</script>
+</body>
+</html>
