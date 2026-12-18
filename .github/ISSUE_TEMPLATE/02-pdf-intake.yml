@@ -1,0 +1,101 @@
+name: PDF固定字段转Excel访谈
+description: 只描述文本型PDF处理流程，不上传PDF、图片或保密资料
+title: "[PDF访谈] 固定字段转Excel"
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本表单只用于判断流程是否适合299元固定范围验证。请勿上传PDF、图片、真实客户文件、个人信息、雇主资料或其他保密内容。当前不接扫描件OCR、手写、多模板混批或超大批量迁移。
+  - type: input
+    id: role
+    attributes:
+      label: 你的业务角色
+      description: 例如文档管理、销售内勤、运营；不要填写个人姓名或电话。
+      placeholder: 文档管理
+    validations:
+      required: true
+  - type: input
+    id: frequency
+    attributes:
+      label: 这类PDF每月大约出现几批
+      placeholder: 例如4批；一次性需求也可注明仅1批
+    validations:
+      required: true
+  - type: input
+    id: volume
+    attributes:
+      label: 每批大约多少份PDF、总计多少页
+      placeholder: 例如5份共12页；不知道可填未知
+    validations:
+      required: true
+  - type: dropdown
+    id: text_layer
+    attributes:
+      label: PDF中的文字是否可以直接选择、复制
+      options:
+        - 全部可以直接选择复制
+        - 含扫描图片或手写内容
+        - 尚未判断
+    validations:
+      required: true
+  - type: dropdown
+    id: template
+    attributes:
+      label: 同批PDF是否使用同一固定模板
+      options:
+        - 是，版式和字段位置一致
+        - 否，存在多种模板
+        - 尚未判断
+    validations:
+      required: true
+  - type: textarea
+    id: fields
+    attributes:
+      label: 需要提取哪些固定字段
+      description: 只写字段通用名称，不填写真实字段值；当前验证范围最多8个字段。
+      placeholder: 例如标题、编号、生效日期、负责人、状态
+    validations:
+      required: true
+  - type: textarea
+    id: record_rule
+    attributes:
+      label: 如何判断一条Excel记录
+      description: 例如每份PDF一行、每个表格行一行；跨行、跨页和重复记录如何处理也请说明。
+    validations:
+      required: true
+  - type: textarea
+    id: process
+    attributes:
+      label: 当前如何处理、每批耗时及最常见异常
+      description: 只描述流程和异常类型，不写真实业务数据。
+    validations:
+      required: true
+  - type: dropdown
+    id: sample
+    attributes:
+      label: 规则明确后，是否可能提供1份合法脱敏样张和期望输出
+      options:
+        - 可以讨论脱敏样张和期望输出
+        - 尚未判断
+        - 不能提供样张
+    validations:
+      required: true
+  - type: dropdown
+    id: paid
+    attributes:
+      label: 样张验收通过后，是否愿意讨论299元固定范围试单
+      options:
+        - 愿意讨论299元固定范围试单
+        - 尚未判断
+        - 只考虑免费验证
+        - 暂无需求
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: 提交确认
+      options:
+        - label: 我确认本 Issue 不上传PDF或图片，也不包含真实客户文件、个人信息、雇主资料或保密数据。
+          required: true

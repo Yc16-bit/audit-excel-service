@@ -1,0 +1,87 @@
+name: 公开信息代查与监测访谈
+description: 只描述公开信息检索、政策或招投标初筛需求，不提交文件或保密资料
+title: "[公开信息调研] 请填写主题和范围"
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本服务只处理合法公开信息，交付来源链接、筛选结果、未知条件和下一步，不保证申报或投标结果。请勿上传真实客户文件、个人信息、雇主资料或其他保密内容。
+  - type: dropdown
+    id: need_type
+    attributes:
+      label: 需求类型
+      options:
+        - 政策申报公开信息初筛
+        - 招投标公开信息初筛
+        - 竞品或产品公开信息调研
+        - 其他公开信息代查与结构化整理
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: 目标地区
+      description: 填写国家、省、市或目标市场，不填写详细个人地址。
+      placeholder: 例如常州、江苏省或某个海外市场
+    validations:
+      required: true
+  - type: input
+    id: industry
+    attributes:
+      label: 行业、产品或业务主题
+      placeholder: 例如光伏设备、工业检测仪器
+    validations:
+      required: true
+  - type: textarea
+    id: keywords
+    attributes:
+      label: 必须包含和需要排除的关键词
+      description: 只写公开检索词，不写保密产品代号或客户名称。
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 指定或排除的公开来源
+      description: 最多5个公开官方来源；尚未确定可写“由服务方建议”。
+    validations:
+      required: true
+  - type: textarea
+    id: output_fields
+    attributes:
+      label: 需要的输出字段及当前人工查找耗时
+      placeholder: 例如标题、链接、发布日期、截止时间、匹配理由；每周人工查找约2小时
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: 需求频率
+      options:
+        - 只有一次专题检索
+        - 需要连续3天试验
+        - 每周持续需要
+        - 尚未判断
+    validations:
+      required: true
+  - type: dropdown
+    id: paid
+    attributes:
+      label: 是否愿意讨论199元／3天固定范围付费验证
+      options:
+        - 愿意讨论199元／3天验证
+        - 尚未判断
+        - 只考虑免费结果
+        - 暂无需求
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: 提交确认
+      options:
+        - label: 我确认本Issue不包含真实客户文件、个人信息、雇主资料或保密数据。
+          required: true
+        - label: 我理解公开信息初筛不保证申报、投标或商业结果。
+          required: true

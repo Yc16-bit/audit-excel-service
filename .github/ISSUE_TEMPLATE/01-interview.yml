@@ -1,0 +1,92 @@
+name: Excel／日报流程访谈意向
+description: 只描述Excel清洗、销售订单、对账或日报流程，不提交真实文件或保密资料
+title: "[流程访谈] Excel清洗或订单日报"
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你的关注。当前仅验证真实工作流程，不要求提供真实客户资料。请勿在 Issue 中上传文件、客户名称、个人信息、雇主资料或其他保密内容。文本型PDF固定字段提取请改用“PDF固定字段转Excel访谈”模板。
+  - type: dropdown
+    id: service
+    attributes:
+      label: 想讨论的服务方向
+      options:
+        - 199元单批可审计Excel清洗
+        - 499元销售订单／对账／日报自动化验证
+        - 尚未判断，先讨论流程
+    validations:
+      required: true
+  - type: input
+    id: role
+    attributes:
+      label: 你的业务角色
+      description: 例如运营、商品资料整理、销售内勤、交付负责人；不要填写个人姓名或电话。
+      placeholder: 销售运营
+    validations:
+      required: true
+  - type: input
+    id: frequency
+    attributes:
+      label: 这类处理每月大约出现几批或几天
+      placeholder: 例如每个工作日1次；不知道可填未知
+    validations:
+      required: true
+  - type: input
+    id: rows
+    attributes:
+      label: 每批大约多少行、订单或SKU
+      placeholder: 例如500行；不知道可填未知
+    validations:
+      required: false
+  - type: textarea
+    id: pains
+    attributes:
+      label: 最常见的问题或异常
+      description: 只写问题类型，不写真实业务数据。
+      placeholder: 必填项缺失、订单号重复、公式复制错误、汇总耗时、日报格式不一致等
+    validations:
+      required: true
+  - type: textarea
+    id: process
+    attributes:
+      label: 当前输入、处理步骤、输出模板及每批耗时
+      description: 可写人工核对、Excel公式、Power Query、已有系统等；不知道耗时请注明未知。
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: 已有哪些明确规则或手工标准结果
+      description: 只描述规则类型，不上传文件。日报方向需有既有手工标准输出模板才可评估。
+    validations:
+      required: true
+  - type: dropdown
+    id: sample
+    attributes:
+      label: 规则明确后，是否可能提供合法脱敏样表
+      options:
+        - 尚未判断
+        - 可以讨论脱敏样表
+        - 不能提供样表
+    validations:
+      required: true
+  - type: dropdown
+    id: paid
+    attributes:
+      label: 是否愿意讨论固定范围的付费试单
+      options:
+        - 愿意了解199元单批Excel清洗
+        - 愿意了解499元日报自动化验证
+        - 尚未判断
+        - 只考虑免费验证
+        - 暂无需求
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: 提交确认
+      options:
+        - label: 我确认本 Issue 不包含真实客户文件、个人信息、雇主资料或保密数据。
+          required: true
