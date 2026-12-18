@@ -1,0 +1,58 @@
+{
+  "data_classification": "全部虚构、程序生成、非客户资料",
+  "environment": {
+    "python": "3.12.11",
+    "platform": "Linux-6.6.95.bck.4-rc6-amd64-x86_64-with-glibc2.35",
+    "pymupdf": "2.2",
+    "reportlab": "4.4.1",
+    "openpyxl": "3.1.5"
+  },
+  "scope": "同模板文本型PDF，每份文件一条记录，5个固定字段",
+  "input_files": 6,
+  "output_records": 6,
+  "field_sources": 23,
+  "anomalies": 10,
+  "normalized_output_sha256": [
+    "427443344aa3e30f760f6e7b183d9e5f6d26cb9169b3a1e87a9c654cf95ed9df",
+    "427443344aa3e30f760f6e7b183d9e5f6d26cb9169b3a1e87a9c654cf95ed9df"
+  ],
+  "input_sha256_before": {
+    "P-001.pdf": "f84988d10085d70080e2960f8d585e266546c6491b254160d29eb4bc115bcbf5",
+    "P-002.pdf": "22529aaf135d408015174635a1eb4bcbf5ac13a29516f34e096e9783a4ae15fd",
+    "P-003.pdf": "786fd5450846a0b3eeb6b13a5fd8a76f571722fa85c6ff840437b4cbb4ac9400",
+    "P-004.pdf": "2ad191dd0f944b9f0bb947b6d6a7f74377d98ba89f9ef22a32dafd55bf29dd4f",
+    "P-005.pdf": "6a8d007fd2029a9de361dcb24a8b2bcda1962193fbc9acd53b6438ed78bc6e08",
+    "P-006.pdf": "d28e1b0095a5e163ec352805578c43c326807f31c214480c20487b03fcd22414"
+  },
+  "input_sha256_after": {
+    "P-001.pdf": "f84988d10085d70080e2960f8d585e266546c6491b254160d29eb4bc115bcbf5",
+    "P-002.pdf": "22529aaf135d408015174635a1eb4bcbf5ac13a29516f34e096e9783a4ae15fd",
+    "P-003.pdf": "786fd5450846a0b3eeb6b13a5fd8a76f571722fa85c6ff840437b4cbb4ac9400",
+    "P-004.pdf": "2ad191dd0f944b9f0bb947b6d6a7f74377d98ba89f9ef22a32dafd55bf29dd4f",
+    "P-005.pdf": "6a8d007fd2029a9de361dcb24a8b2bcda1962193fbc9acd53b6438ed78bc6e08",
+    "P-006.pdf": "d28e1b0095a5e163ec352805578c43c326807f31c214480c20487b03fcd22414"
+  },
+  "checks": {
+    "六份输入均保留为六条结果记录": true,
+    "编号前导准确保留": true,
+    "缺失日期不猜值": true,
+    "冲突状态不取首个值": true,
+    "冲突记录保留跨页来源": true,
+    "无文本层明确标记": true,
+    "重复业务键标记所有相关记录": true,
+    "重复业务键未静默删除": true,
+    "字段来源数量符合预期": true,
+    "异常数量符合预期": true,
+    "重复运行业务结果哈希一致": true,
+    "源PDF未被修改": true
+  },
+  "passed": true,
+  "not_covered": [
+    "真实客户PDF",
+    "扫描件、手写或OCR",
+    "多模板和任意版式",
+    "超大批量性能",
+    "复杂表格结构",
+    "商业获客、订单或收入"
+  ]
+}

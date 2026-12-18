@@ -1,0 +1,70 @@
+{
+  "data_classification": "全部虚构、程序生成、非客户资料",
+  "environment": {
+    "python": "3.12.11",
+    "platform": "Linux-6.6.95.bck.4-rc6-amd64-x86_64-with-glibc2.35",
+    "openpyxl": "3.1.5"
+  },
+  "scope": "连续3天固定结构销售订单，数量与订单数日报，不含销售金额或财务口径",
+  "source_rows": 18,
+  "valid_detail_rows": 10,
+  "report_rows": 8,
+  "anomalies": 7,
+  "changes": 2,
+  "total_quantity": 24,
+  "global_unique_orders": 9,
+  "per_sku_order_sum": 10,
+  "normalized_output_sha256": {
+    "run1": {
+      "2026-12-15": "2a815a8e5377f29cc328280924b4b395344ed1df52f3e49bee415a29d56b4257",
+      "2026-12-16": "900d90f211250dcdb0c106cda70c9ff5ebfb4a43969476d671748cf77c1cc6f6",
+      "2026-12-17": "8464656c66153e8490f90efe35ab2e24ee42edd49d231e0dd4d735a5e8f437f1"
+    },
+    "run2": {
+      "2026-12-15": "2a815a8e5377f29cc328280924b4b395344ed1df52f3e49bee415a29d56b4257",
+      "2026-12-16": "900d90f211250dcdb0c106cda70c9ff5ebfb4a43969476d671748cf77c1cc6f6",
+      "2026-12-17": "8464656c66153e8490f90efe35ab2e24ee42edd49d231e0dd4d735a5e8f437f1"
+    }
+  },
+  "input_sha256_before": {
+    "2026-12-15": "b669e6d15b28822f70aae2cb17fd51cd45b3ff7aab610c8d3e1e969423fc21d3",
+    "2026-12-16": "b993d7c139901484607628b15ff8a2753cb21aaa10e930a87024bed4895ed348",
+    "2026-12-17": "d15f72cc2797f3bb91dd987ec00520873538444ccc1e6ec6ac887bd140a0beb0"
+  },
+  "input_sha256_after": {
+    "2026-12-15": "b669e6d15b28822f70aae2cb17fd51cd45b3ff7aab610c8d3e1e969423fc21d3",
+    "2026-12-16": "b993d7c139901484607628b15ff8a2753cb21aaa10e930a87024bed4895ed348",
+    "2026-12-17": "d15f72cc2797f3bb91dd987ec00520873538444ccc1e6ec6ac887bd140a0beb0"
+  },
+  "checks": {
+    "三天日报均生成且可重新读取": true,
+    "三天日报逐行符合手工预期": true,
+    "十八行源明细全部保留": true,
+    "销售数量合计为24": true,
+    "全局唯一订单数为9": true,
+    "各SKU订单数之和为10且不冒充全局订单数": true,
+    "同一订单不同SKU分别汇总": true,
+    "完全重复行只移除一次且留痕": true,
+    "业务键冲突整组不汇总": true,
+    "零数量未进入汇总": true,
+    "缺失SKU未进入汇总": true,
+    "非法月份未进入汇总": true,
+    "未知SKU未猜测映射": true,
+    "跨日记录未混入日报": true,
+    "订单号前导准确保留": true,
+    "异常总数符合预期": true,
+    "变更日志总数符合预期": true,
+    "有效明细行数符合预期": true,
+    "两次运行三天业务结果哈希均一致": true,
+    "三份源文件均未修改": true
+  },
+  "passed": true,
+  "not_covered": [
+    "真实客户文件、客户公式或手工模板",
+    "销售金额、成本、利润或其他财务口径",
+    "Excel/WPS人工兼容性",
+    "交互式公式、宏和复杂格式",
+    "大数据量性能",
+    "商业获客、订单或收入"
+  ]
+}

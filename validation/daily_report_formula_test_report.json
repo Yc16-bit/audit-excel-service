@@ -1,0 +1,42 @@
+{
+  "data_classification": "全部虚构、程序生成、非客户资料",
+  "status": "recalculated",
+  "engine": "由受控适配脚本调用LibreOffice；取值副本不作为交付源文件",
+  "formula_source_sha256_before": "fdf8e6ebb0d522d3d1835192c76ac8d63f23eaf5a18a8140a1f1c1345af82d97",
+  "formula_source_sha256_after": "fdf8e6ebb0d522d3d1835192c76ac8d63f23eaf5a18a8140a1f1c1345af82d97",
+  "formulas": {
+    "数量公式": "=SUMIFS('有效明细'!$D$2:$D$5,'有效明细'!$C$2:$C$5,B2)",
+    "SKU订单数公式": "=SUMIFS('有效明细'!$F$2:$F$5,'有效明细'!$C$2:$C$5,B2)",
+    "明细行数公式": "=COUNTIF('有效明细'!$C$2:$C$5,B2)",
+    "全局订单数公式": "=SUM('有效明细'!G2:G5)"
+  },
+  "report_values": [
+    ["日期", "SKU", "销售数量", "订单数", "有效明细行数"],
+    ["2026-12-17", "SKU-001", 2, 1, 1],
+    ["2026-12-17", "SKU-002", 5, 2, 2],
+    ["2026-12-17", "SKU-003", 1, 1, 1]
+  ],
+  "summary_values": [
+    ["指标", "值"],
+    ["销售数量合计", 8],
+    ["各SKU订单数之和", 4],
+    ["全局唯一订单数", 3]
+  ],
+  "error_cells": [],
+  "checks": {
+    "公式真实写入": true,
+    "无公式错误单元格": true,
+    "日报公式重算逐行符合预期": true,
+    "数量合计公式重算为8": true,
+    "各SKU订单数之和公式重算为4": true,
+    "全局唯一订单数公式重算为3": true,
+    "重算过程未覆盖公式源文件": true
+  },
+  "passed": true,
+  "not_covered": [
+    "真实客户公式",
+    "WPS人工兼容",
+    "宏或复杂格式",
+    "商业获客、订单或收入"
+  ]
+}
